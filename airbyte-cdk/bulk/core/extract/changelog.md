@@ -7,6 +7,10 @@ The Extract CDK provides functionality for source connectors including schema di
 <details>
   <summary>Expand to review</summary>
 
+### 1.2.8 — 2026-12-10
+
+[#94215](https://github.com/airbytehq/airbyte/pull/94215) — Fix full refresh streams in CDC connections restarting from scratch on retry. Their progress is checkpointed into the GLOBAL state, but it was read back only from STREAM states, so a retried attempt ignored it and re-read the whole table.
+
 ### 1.2.7 — 2026-12-10
 
 [#94379](https://github.com/airbytehq/airbyte/pull/94379) — `DockerProcessFactory` in the legacy source integration test toolkit passes env vars to `docker run` by name only, with the values in the docker CLI's environment, so the logged command holds no values: the log shows each variable as `KEY=***`.
